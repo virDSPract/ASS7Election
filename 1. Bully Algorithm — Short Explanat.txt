@@ -1,0 +1,102 @@
+1. Bully Algorithm — Short Explanation
+
+Bully Algorithm is used in Distributed Systems to elect a new coordinator when the current coordinator fails.
+
+The process with the highest ID becomes coordinator.
+
+How Bully Code Works
+Step 1: Input Processes
+1 2 3 4
+
+These are process IDs.
+
+Step 2: Initiator Process
+2
+
+Process 2 detects coordinator failure and starts election.
+
+Step 3: Send Election Messages
+
+Code:
+
+if(process[i] > max)
+
+Process 2 sends messages to higher-ID processes.
+
+Output:
+
+Process 2 sends message to3
+Process 2 sends message to4
+
+Meaning:
+
+Process 2 contacts higher processes.
+Higher-ID process gets priority.
+Step 4: Highest ID Wins
+
+Output:
+
+Process 4 becomes the new coordinator
+
+Because 4 is highest process ID.
+
+Simple Viva Line
+
+“In Bully Algorithm, the process with the highest active ID becomes coordinator after election messages are sent to higher-ID processes.”
+
+2. Ring Algorithm — Short Explanation
+
+Ring Algorithm uses a logical ring structure for coordinator election.
+
+Election message circulates around the ring.
+
+Highest process ID becomes coordinator.
+
+How Ring Code Works
+Step 1: Input Processes
+1 2 3 4
+Step 2: Initiator Process
+
+Input:
+
+1
+
+Index 1 means:
+
+Process ID = 2
+
+starts election.
+
+Step 3: Election Message Passing
+
+Output:
+
+Process 2 passes the election message
+Process 3 passes the election message
+Process 4 passes the election message
+Process 1 passes the election message
+
+Message moves in circular order:
+
+2 → 3 → 4 → 1 → back to 2
+
+During traversal, highest ID is checked.
+
+Step 4: Coordinator Selection
+
+Output:
+
+Process 4 becomes coordinator
+
+Because 4 is highest process ID.
+
+Simple Viva Line
+
+“In Ring Algorithm, election messages circulate through all processes in ring order, and the process with the highest ID becomes coordinator.”
+
+Difference Between Bully and Ring Algorithm
+Bully Algorithm	Ring Algorithm
+Highest ID dominates directly	Message circulates in ring
+Faster election	Slower election
+More message overhead	Less overhead
+No ring structure needed	Logical ring required
